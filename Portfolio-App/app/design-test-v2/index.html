@@ -7,7 +7,7 @@
   <title>Willkommen · Alex Lamberti · Vier Welten</title>
   <link rel="icon" href="/assets/favicon/favicon.ico" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Be+Vietnam+Pro:wght@600;700&family=Marcellus&family=Source+Sans+3:wght@400;600;700&display=swap" />
-  <link rel="stylesheet" href="/assets/design-test-v2/welcome-imagevideo.css?v=20260822film1" />
+  <link rel="stylesheet" href="/assets/design-test-v2/welcome-imagevideo.css?v=20261208swap1" />
   <style>
     :root {
       color-scheme: dark;
@@ -420,28 +420,35 @@
   </style>
 </head>
 <body>
-  <section
-    class="welcome-film"
-    id="welcomeFilm"
-    aria-label="Alex Lamberti Imagevideo"
-  >
-    <video
-      class="welcome-film__video"
-      id="welcomeFilmVideo"
-      muted
-      playsinline
-      loop
-      preload="metadata"
-      poster="/assets/design-test-v2/welcome-galaxy.jpg"
-      aria-label="Imagevideo über Alex Lamberti, seine vier Welten und Leistungen"
-    >
-      <source
-        src="/assets/videos/welcome/alex-lamberti-imagevideo-4-welten.mp4?v=20260822film1"
-        type="video/mp4"
+  <section class="welcome-film" id="welcomeFilm" aria-label="Galaxy Walk">
+    <button type="button" class="welcome-film__open" id="welcomeGalaxyOpen" aria-label="Galaxy Walk starten">
+      <img
+        class="welcome-film__video"
+        id="welcomeFilmVideo"
+        src="/assets/design-test-v2/galaxy-walk.jpg?v=20261208swap1"
+        alt=""
+        width="1600"
+        height="900"
       />
-    </video>
-    <div class="welcome-film__progress" aria-hidden="true"><span></span></div>
+      <span class="welcome-film__cta">Galaxy Walk starten</span>
+    </button>
+    <p class="welcome-film__hint">Galaxy Walk ist für Laptop und Desktop.</p>
   </section>
+
+  <div class="welcome-galaxy-overlay" id="welcomeGalaxyOverlay" hidden role="dialog" aria-modal="true" aria-label="Galaxy Walk">
+    <div class="welcome-galaxy-overlay__bar">
+      <span>Galaxy Walk</span>
+      <button type="button" class="welcome-galaxy-overlay__close" id="welcomeGalaxyClose" aria-label="Galaxy Walk schliessen">Schliessen</button>
+    </div>
+    <iframe
+      id="welcomeGalaxyFrame"
+      class="welcome-galaxy-overlay__frame"
+      title="Galaxy Walk"
+      loading="lazy"
+      allow="autoplay; fullscreen"
+      src="about:blank"
+    ></iframe>
+  </div>
 
   <div class="page-bg" aria-hidden="true">
     <div class="page-bg__img"></div>
@@ -714,7 +721,7 @@
       }
     })();
   </script>
-  <script src="/assets/design-test-v2/welcome-imagevideo.js?v=20260822film1" defer></script>
+  <script src="/assets/design-test-v2/welcome-imagevideo.js?v=20261208swap1" defer></script>
   <script src="/assets/design-test-v2/welcome-scroll-fx.js?v=20261031fx2" defer></script>
 </body>
 </html>

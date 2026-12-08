@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/assets/design-test-v2/worlds/multiversum/multiversum.css?v=20260822footer1" />
+  <link rel="stylesheet" href="/assets/design-test-v2/worlds/multiversum/multiversum.css?v=20261208swap1" />
   <link rel="stylesheet" href="/assets/design-test-v2/shared/v2-type.css?v=20260727btnForm1" />
   <link rel="stylesheet" href="/assets/design-test-v2/shared/v2-projects.css?v=20260925proj1" />
   <link rel="stylesheet" href="/assets/design-test-v2/shared/v2-offerte.css?v=20261030form2" />
@@ -61,21 +61,21 @@
           <p class="mv-kicker">Navigation</p>
           <h2 id="menu-orbit-title">Wohin möchtest du?</h2>
           <p class="mv-lead">
-            <span class="mv-menu-orbit__lead-galaxy">Dimensionen, Werke, Profil oder Signal. Oder du startest in der Mitte den Galaxy Walk.</span>
-            <span class="mv-menu-orbit__lead-compact">Dimensionen, Werke, Profil oder Signal. Wähle deinen Einstieg.</span>
+            <span class="mv-menu-orbit__lead-galaxy">Dimensionen, Werke, Profil oder Signal. Oder du spielst in der Mitte den Imagefilm.</span>
+            <span class="mv-menu-orbit__lead-compact">Dimensionen, Werke, Profil oder Signal. In der Mitte liegt der Imagefilm.</span>
           </p>
         </header>
 
         <nav class="mv-menu-orbit__ring" aria-label="Multiversum Menü">
-          <button type="button" class="mv-menu-orbit__core" data-mv-galaxy-start aria-label="Galaxy Walk starten">
+          <button type="button" class="mv-menu-orbit__core" data-mv-film-open aria-label="Imagefilm abspielen">
             <img
-              src="/assets/design-test-v2/galaxy-walk.jpg?v=20260725v2y"
+              src="/assets/design-test-v2/welcome-galaxy.jpg?v=20261208swap1"
               alt=""
               width="480"
               height="480"
               loading="eager"
             />
-            <span class="mv-menu-orbit__core-label" data-i18n-v2="menu.galaxy">Galaxy Walk</span>
+            <span class="mv-menu-orbit__core-label" data-i18n-v2="menu.film">Imagefilm</span>
           </button>
           <div class="mv-menu-orbit__core mv-menu-orbit__core-deco" aria-hidden="true">
             <img
@@ -467,6 +467,21 @@
     </div>
   </footer>
 
+  <div class="mv-film-overlay" data-mv-film-overlay hidden role="dialog" aria-modal="true" aria-label="Imagefilm">
+    <div class="mv-film-overlay__bar">
+      <span>Imagefilm</span>
+      <button type="button" class="mv-film-overlay__close" data-mv-film-close aria-label="Imagefilm schliessen">Schliessen</button>
+    </div>
+    <video
+      class="mv-film-overlay__video"
+      data-mv-film-video
+      controls
+      playsinline
+      preload="none"
+      poster="/assets/design-test-v2/welcome-galaxy.jpg?v=20261208swap1"
+    ></video>
+  </div>
+
   <!-- Fullscreen Galaxy Walk overlay (top-level so it is not trapped in a stacking context) -->
   <div class="mv-galaxy-overlay" data-mv-galaxy-overlay hidden role="dialog" aria-modal="true" aria-label="Galaxy Walk">
     <div class="mv-galaxy-overlay__bar">
@@ -493,12 +508,12 @@
     </div>
   </div>
 
-  <script src="/assets/design-test-v2/shared/v2-bridge.js?v=20261101tx1" defer></script>
+  <script src="/assets/design-test-v2/shared/v2-bridge.js?v=20261208swap1" defer></script>
   <script src="/assets/design-test-v2/shared/v2-offerte.js?v=20261101tx1" defer></script>
   <script src="/assets/design-test-v2/shared/v2-projects.js?v=20261103fix1" defer></script>
   <script src="/assets/design-test-v2/shared/v2-profil-cinematic.js?v=20260822fluid1" defer></script>
   <script src="/assets/design-test-v2/shared/v2-cv.js?v=20261101tx1" defer></script>
-  <script src="/assets/design-test-v2/worlds/multiversum/multiversum.js?v=20261031legal1" defer></script>
+  <script src="/assets/design-test-v2/worlds/multiversum/multiversum.js?v=20261208swap1" defer></script>
   <script src="/assets/design-test-v2/shared/v2-world-fx.js?v=20261031fx1" defer></script>
   <script src="/assets/design-test-v2/worlds/multiversum/multiversum-fx.js?v=20261031fx1" defer></script>
 </body>

@@ -128,6 +128,43 @@
     });
   }
 
+  function bindFilm() {
+    var openBtn = document.querySelector("[data-mv-film-open]");
+    var overlay = document.querySelector("[data-mv-film-overlay]");
+    var video = document.querySelector("[data-mv-film-video]");
+    var closeBtn = document.querySelector("[data-mv-film-close]");
+    if (!openBtn || !overlay || !video) return;
+
+    var SRC = "/assets/videos/welcome/alex-lamberti-imagevideo-4-welten.mp4?v=20261208swap1";
+
+    function open() {
+      overlay.hidden = false;
+      document.documentElement.classList.add("mv-film-open");
+      if (!video.getAttribute("src")) video.setAttribute("src", SRC);
+      var playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === "function") playPromise.catch(function () {});
+      if (closeBtn) {
+        try { closeBtn.focus(); } catch (e) {}
+      }
+    }
+
+    function close() {
+      try { video.pause(); } catch (e1) {}
+      overlay.hidden = true;
+      document.documentElement.classList.remove("mv-film-open");
+      try { openBtn.focus(); } catch (e2) {}
+    }
+
+    openBtn.addEventListener("click", function (ev) {
+      ev.preventDefault();
+      open();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    document.addEventListener("keydown", function (ev) {
+      if (ev.key === "Escape" && !overlay.hidden) close();
+    });
+  }
+
   function bindGalaxyWalk() {
     var starters = document.querySelectorAll("[data-mv-galaxy-start]");
     var overlay = document.querySelector("[data-mv-galaxy-overlay]");
@@ -564,6 +601,7 @@
     bindReveal();
     bindWorldCards();
     bindGalaxyWalk();
+    bindFilm();
     postToParent("ready", { path: location.pathname });
   }
 

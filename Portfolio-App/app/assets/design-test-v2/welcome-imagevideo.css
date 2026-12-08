@@ -64,6 +64,116 @@
   will-change: transform;
 }
 
+.welcome-film__open {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: #fff;
+}
+
+.welcome-film__cta {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  padding: 0.85rem 1.25rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: rgba(6, 8, 18, 0.62);
+  font-family: Outfit, "Be Vietnam Pro", sans-serif;
+  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+.welcome-film__open:hover .welcome-film__cta,
+.welcome-film__open:focus-visible .welcome-film__cta {
+  background: rgba(255, 89, 178, 0.82);
+  border-color: transparent;
+}
+
+.welcome-film__open:focus-visible {
+  outline: 2px solid #8ec5ff;
+  outline-offset: -4px;
+}
+
+.welcome-film__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 0.85rem;
+  z-index: 3;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(6, 8, 18, 0.55);
+  color: rgba(242, 245, 255, 0.86);
+  font-size: 0.82rem;
+  pointer-events: none;
+}
+
+@media (min-width: 1025px) and (min-height: 640px) {
+  .welcome-film__hint {
+    display: none;
+  }
+}
+
+.welcome-galaxy-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: #05060c;
+}
+
+.welcome-galaxy-overlay[hidden] {
+  display: none;
+}
+
+.welcome-galaxy-overlay__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.65rem 0.9rem;
+  color: #f2f5ff;
+  font-family: Outfit, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.welcome-galaxy-overlay__close {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+}
+
+.welcome-galaxy-overlay__frame {
+  flex: 1 1 auto;
+  width: 100%;
+  border: 0;
+  background: #05060c;
+}
+
+html.welcome-galaxy-open,
+body.welcome-galaxy-open {
+  overflow: hidden;
+}
+
 @media (max-width: 720px) {
   .welcome-film {
     min-height: max(220px, 56.25vw);
@@ -73,13 +183,12 @@
   }
 
   .welcome-film__video {
-    object-fit: contain;
+    object-fit: cover;
   }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
   .welcome-film__video {
-    display: none;
+    transition: none;
   }
 }
