@@ -172,7 +172,7 @@
     var n = buttons.length;
     if (!n) return;
 
-    var mqMobile = window.matchMedia("(max-width: 720px)");
+    var mqMobile = window.matchMedia("(max-width: 1024px)");
     var STEP = 360 / n;
     var spring = 0.14;
     var orbitAngle = 0;
@@ -255,7 +255,7 @@
         }
       }
 
-      var helixAmp = Math.min(132, 36 + n * 14);
+      var helixAmp = Math.min(42, 16 + n * 4);
       var baseRadius = Math.min(560, Math.max(340, stage.clientWidth * 0.44));
 
       for (i = 0; i < n; i++) {
@@ -271,9 +271,9 @@
         var isFront = i === frontIndex;
         btn.classList.toggle("is-front", isFront);
         btn.style.setProperty("--i", String(i));
-        var blurPx = isFront ? 0 : Math.min(2.2, 0.3 + dist * 0.01);
-        var op = isFront ? 1 : Math.max(0.32, 0.36 + 0.54 * Math.max(0, depth));
-        var sc = isFront ? 1.05 : Math.max(0.8, 0.82 + 0.12 * Math.max(0, depth));
+        var blurPx = isFront ? 0 : Math.min(1.4, dist * 0.006);
+        var op = isFront ? 1 : Math.max(0.28, 0.18 + 0.72 * Math.max(0, depth));
+        var sc = isFront ? 1.12 : Math.max(0.58, 0.5 + 0.42 * Math.max(0, depth));
         btn.style.setProperty("--helix-x", helixX.toFixed(2) + "px");
         btn.style.setProperty("--helix-y", helixY.toFixed(2) + "px");
         btn.style.setProperty("--orbit-radius", radius.toFixed(1) + "px");
