@@ -1025,9 +1025,9 @@ body.mv-galaxy-ok .mv-menu-orbit__lead-compact {
 /* Phone / tablet: Galaxy Walk ohne Link — nur dekoratives Zentrum-Bild.
    Shell-Iframe kann unter 640px hoch sein; Parent-Gate setzt .mv-galaxy-ok. */
 @media (max-width: 1024px) {
-  .mv-galaxy,
   .mv-galaxy-overlay,
-  .mv-menu-orbit__core[data-mv-galaxy-start] {
+  .mv-menu-orbit__core[data-mv-galaxy-start],
+  .mv-galaxy__start {
     display: none !important;
   }
 
@@ -1050,7 +1050,7 @@ body.mv-galaxy-ok .mv-menu-orbit__lead-compact {
   }
 
   .mv-menu-orbit__core-deco {
-    display: none !important;
+    display: grid !important;
     position: absolute;
     inset: 26%;
     z-index: 1;

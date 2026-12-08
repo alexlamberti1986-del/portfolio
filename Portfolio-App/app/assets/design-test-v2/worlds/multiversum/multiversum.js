@@ -129,13 +129,14 @@
   }
 
   function bindFilm() {
-    var openBtn = document.querySelector("[data-mv-film-open]");
+    var openBtns = document.querySelectorAll("[data-mv-film-open]");
     var overlay = document.querySelector("[data-mv-film-overlay]");
     var video = document.querySelector("[data-mv-film-video]");
     var closeBtn = document.querySelector("[data-mv-film-close]");
-    if (!openBtn || !overlay || !video) return;
+    if (!openBtns.length || !overlay || !video) return;
 
-    var SRC = "/assets/videos/welcome/alex-lamberti-imagevideo-4-welten.mp4?v=20261208swap1";
+    var SRC = "/assets/videos/welcome/alex-lamberti-imagevideo-4-welten.mp4?v=20261208gw2";
+    var lastFocus = null;
 
     function open() {
       overlay.hidden = false;
@@ -152,12 +153,17 @@
       try { video.pause(); } catch (e1) {}
       overlay.hidden = true;
       document.documentElement.classList.remove("mv-film-open");
-      try { openBtn.focus(); } catch (e2) {}
+      if (lastFocus && typeof lastFocus.focus === "function") {
+        try { lastFocus.focus(); } catch (e2) {}
+      }
     }
 
-    openBtn.addEventListener("click", function (ev) {
-      ev.preventDefault();
-      open();
+    openBtns.forEach(function (openBtn) {
+      openBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        lastFocus = openBtn;
+        open();
+      });
     });
     if (closeBtn) closeBtn.addEventListener("click", close);
     document.addEventListener("keydown", function (ev) {
