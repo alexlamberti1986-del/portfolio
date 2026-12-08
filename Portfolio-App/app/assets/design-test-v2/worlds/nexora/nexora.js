@@ -256,7 +256,7 @@
       }
 
       var helixAmp = Math.min(42, 16 + n * 4);
-      var baseRadius = Math.min(560, Math.max(340, stage.clientWidth * 0.44));
+      var baseRadius = Math.min(640, Math.max(380, stage.clientWidth * 0.5));
 
       for (i = 0; i < n; i++) {
         var btn = buttons[i];
