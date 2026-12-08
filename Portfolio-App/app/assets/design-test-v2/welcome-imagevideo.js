@@ -1,5 +1,6 @@
 /**
- * Welcome hero: Galaxy Walk läuft direkt, ohne Startknopf.
+ * Galaxy Walk ganz oben: der Seiten-Scroll fliegt durch den Walk,
+ * danach folgt der Rest der Willkommensseite.
  */
 (function () {
   "use strict";
@@ -8,22 +9,36 @@
   var frame = document.getElementById("welcomeFilmVideo");
   if (!root || !frame || frame.tagName !== "IFRAME") return;
 
-  var SRC = "/assets/galaxy-gang/alexlamberti-galaxy-walk-v46-deepflight.html?v=20261208gw2";
-  var started = false;
+  var reduced = false;
+  try {
+    reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e) {}
 
-  function canGalaxy() {
-    return window.innerWidth >= 1025 && window.innerHeight >= 640;
+  function sync() {
+    var win = frame.contentWindow;
+    var doc = frame.contentDocument;
+    if (!win || !doc || !doc.documentElement) return;
+    var travel = Math.max(1, root.offsetHeight - window.innerHeight);
+    var passed = Math.min(travel, Math.max(0, -root.getBoundingClientRect().top));
+    var p = reduced ? 0 : passed / travel;
+    var max = Math.max(0, doc.documentElement.scrollHeight - win.innerHeight);
+    try {
+      win.scrollTo(0, p * max);
+    } catch (err) {}
   }
 
-  function start() {
-    if (started || !canGalaxy()) return;
-    started = true;
-    frame.addEventListener("load", function () {
-      root.classList.add("is-ready");
-    });
-    frame.src = SRC;
+  function onScroll() {
+    sync();
   }
 
-  start();
-  window.addEventListener("resize", start);
+  frame.addEventListener("load", function () {
+    root.classList.add("is-ready");
+    sync();
+  });
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", sync);
+  if (frame.contentDocument && frame.contentDocument.readyState === "complete") {
+    root.classList.add("is-ready");
+    sync();
+  }
 })();

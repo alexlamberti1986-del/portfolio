@@ -209,16 +209,14 @@
       // .page-bg__img transform gehört der CSS-Drift-Animation — hier nur filter
       if (bgImg) bgImg.style.filter = 'saturate(' + (1.12 + p * .4).toFixed(3) + ') contrast(1.06) hue-rotate(' + (p * 25).toFixed(1) + 'deg)';
 
-      // Film liegt über dem Inhalt: Zoom/Blur nur auf dem Video (wird vom Film-Container geclippt)
-      if (film) {
+      // Galaxy Walk bleibt während des Flugs scharf. Der Seiten-Scroll treibt den Flug.
+      if (film && filmVideo && filmVideo.tagName !== "IFRAME") {
         var fh = film.offsetHeight || 1, fp = clamp(y / fh, 0, 1);
         if (fp !== lastFp) {
           lastFp = fp;
           film.style.opacity = (1 - fp * .9).toFixed(3);
-          if (filmVideo) {
-            filmVideo.style.transform = fp > 0 ? 'translateZ(0) scale(' + (1.002 + fp * .15).toFixed(4) + ')' : '';
-            filmVideo.style.filter = fp > 0 ? 'blur(' + (fp * 6).toFixed(1) + 'px)' : '';
-          }
+          filmVideo.style.transform = fp > 0 ? 'translateZ(0) scale(' + (1.002 + fp * .15).toFixed(4) + ')' : '';
+          filmVideo.style.filter = fp > 0 ? 'blur(' + (fp * 6).toFixed(1) + 'px)' : '';
         }
       }
 

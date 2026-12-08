@@ -5,13 +5,20 @@
   position: relative;
   z-index: 2;
   width: 100%;
-  min-height: clamp(280px, 56.25vw, 100svh);
-  max-height: 82svh;
+  height: 680vh;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  background: #02030b;
+}
+
+.welcome-galaxy__pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
-  isolation: isolate;
-  background:
-    linear-gradient(180deg, rgba(3, 4, 12, 0.08), rgba(3, 4, 12, 0.38)),
-    url("/assets/design-test-v2/welcome-galaxy.jpg") center / cover no-repeat;
+  background: #02030b;
 }
 
 .welcome-film__video {
@@ -22,7 +29,8 @@
   border: 0;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
+  opacity: 1;
+  pointer-events: none;
   transform: translateZ(0) scale(1.002);
   backface-visibility: hidden;
   transition: opacity 0.55s ease;
@@ -38,14 +46,12 @@
 }
 
 .welcome-film::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(2, 3, 10, 0.04) 55%, rgba(2, 3, 10, 0.66) 100%),
-    linear-gradient(90deg, rgba(2, 3, 10, 0.18), transparent 32%, transparent 68%, rgba(2, 3, 10, 0.18));
+  display: none;
+}
+
+#welcomeContent {
+  position: relative;
+  z-index: 3;
 }
 
 .welcome-film__progress {
@@ -180,10 +186,11 @@ body.welcome-galaxy-open {
 
 @media (max-width: 720px) {
   .welcome-film {
-    min-height: max(220px, 56.25vw);
+    height: 460vh;
+    min-height: 0;
     max-height: none;
-    aspect-ratio: 16 / 9;
-    background-color: #03040c;
+    aspect-ratio: auto;
+    background-color: #02030b;
   }
 
   .welcome-film__video {
